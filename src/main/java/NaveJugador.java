@@ -15,7 +15,6 @@ public class NaveJugador extends EntidadJuego {
 
     @Override
     public void update(MotorJuego motor) {
-        // Player movement is driven by inputs; here we just clamp inside bounds
         if (x < 0) x = 0;
         if (x + width > motor.getWidth()) x = motor.getWidth() - width;
     }

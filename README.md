@@ -5,9 +5,10 @@ Proyecto educativo: motor simplificado tipo Space Invaders implementado en Java.
 - Clases Java: `Main`, `MotorJuego`, `EntidadJuego`, `NaveJugador`, `NaveEnemiga`, `Proyectil` ([src](src/)).
 
 **Cómo compilar y ejecutar**
+Usando Maven (recomendado, incluye tests):
 ```bash
-javac src/*.java
-java -cp src Main
+mvn -B clean package
+java -cp target/classes Main
 ```
 
 **Diagrama de Clases (Mermaid)**

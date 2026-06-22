@@ -13,6 +13,5 @@ public class NaveEnemiga extends EntidadJuego {
         x += vx;
         if (x < leftBound) { x = leftBound; vx = -vx; }
         if (x + width > rightBound) { x = rightBound - width; vx = -vx; }
-        // chance to drop a projectile (omitted randomness for determinism)
     }
 }

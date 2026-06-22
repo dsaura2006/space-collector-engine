@@ -4,14 +4,12 @@ public class Main {
         NaveJugador jugador = new NaveJugador(0, 20, 22);
         motor.setJugador(jugador);
 
-        // spawn a few enemies
         motor.spawnEnemigo(5, 2);
         motor.spawnEnemigo(15, 2);
         motor.spawnEnemigo(25, 4);
 
         motor.start();
 
-        // simulate a few ticks with inputs
         for (int t = 0; t < 20; t++) {
             if (t == 2) motor.pulsarAccion();
             if (t == 4) motor.moverJugador("derecha");

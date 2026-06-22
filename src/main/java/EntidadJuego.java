@@ -1,5 +1,3 @@
-import java.util.Objects;
-
 public abstract class EntidadJuego {
     protected int id;
     protected double x, y;

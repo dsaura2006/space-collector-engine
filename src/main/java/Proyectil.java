@@ -12,7 +12,6 @@ public class Proyectil extends EntidadJuego {
     @Override
     public void update(MotorJuego motor) {
         y += vy;
-        // mark dead if out of bounds
         if (y < 0 || y > motor.getHeight()) alive = false;
     }
 }

@@ -41,13 +41,10 @@ public class MotorJuego {
         if (estado != Estado.RUNNING) return;
         System.out.println("[Motor] Tick - entidades=" + entidades.size());
 
-        // update all
         for (EntidadJuego e : entidades) e.update(this);
 
-        // collisions
         checkCollisions();
 
-        // remove dead
         Iterator<EntidadJuego> it = entidades.iterator();
         while (it.hasNext()) {
             EntidadJuego e = it.next();
@@ -57,7 +54,6 @@ public class MotorJuego {
             }
         }
 
-        // check game over
         if (jugador != null && jugador.getLives() <= 0) {
             gameOver();
         }
@@ -77,7 +73,6 @@ public class MotorJuego {
     }
 
     private void handleCollision(EntidadJuego a, EntidadJuego b) {
-        // projectile vs enemy
         if (a instanceof Proyectil && b instanceof NaveEnemiga) {
             Proyectil p = (Proyectil)a; NaveEnemiga ne = (NaveEnemiga)b;
             if (p.isFromPlayer()) {
@@ -90,7 +85,6 @@ public class MotorJuego {
             handleCollision(b, a); return;
         }
 
-        // enemy hits player
         if (a instanceof NaveEnemiga && b instanceof NaveJugador) {
             NaveJugador pj = (NaveJugador)b; NaveEnemiga ne = (NaveEnemiga)a;
             ne.kill(); pj.loseLife();
